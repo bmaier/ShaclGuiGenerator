@@ -1,0 +1,56 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/salvador/gui/> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:EventShape a sh:NodeShape ;
+    sh:targetClass schema:Event ;
+    rdfs:label "Veranstaltung" ;
+    rdfs:comment "Ein Konzert, Workshop oder Meeting." ;
+    
+    sh:property [
+        sh:path schema:name ;
+        sh:name "Eventname" ;
+        sh:description "Titel der Veranstaltung." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 1 ;
+    ] ;
+
+    sh:property [
+        sh:path schema:startDate ;
+        sh:name "Startzeitpunkt" ;
+        sh:datatype xsd:dateTime ;
+        sh:order 2 ;
+        sh:group ex:TimeGroup ;
+    ] ;
+
+    sh:property [
+        sh:path schema:endDate ;
+        sh:name "Endzeitpunkt" ;
+        sh:datatype xsd:dateTime ;
+        sh:order 3 ;
+        sh:group ex:TimeGroup ;
+    ] ;
+
+    sh:property [
+        sh:path ex:isFree ;
+        sh:name "Eintritt frei?" ;
+        sh:datatype xsd:boolean ;
+        sh:order 4 ;
+    ] ;
+
+    sh:property [
+        sh:path schema:maximumAttendeeCapacity ;
+        sh:name "Max. Teilnehmer" ;
+        sh:datatype xsd:integer ;
+        sh:order 5 ;
+        ex:visibleIf [
+            ex:field ex:isFree ;
+            ex:hasValue false ;
+        ]
+    ] .
+
+ex:TimeGroup a sh:PropertyGroup ; rdfs:label "Zeitlicher Rahmen" ; ex:numCols 2 .

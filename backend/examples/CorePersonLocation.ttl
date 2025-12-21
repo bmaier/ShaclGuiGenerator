@@ -1,0 +1,96 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/salvador/gui/> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix person: <http://www.w3.org/ns/person#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix cv: <http://data.europa.eu/m8g/> .
+
+ex:CorePersonLocationShape a sh:NodeShape ;
+    sh:targetClass person:Person ;
+    rdfs:label "EU Core Person & Location" ;
+    rdfs:comment "Repräsentation einer Person mit Adresse nach EU Core Vocabularies Standards." ;
+    
+    # Person Details
+    sh:property [
+        sh:path foaf:givenName ;
+        sh:name "Vorname" ;
+        sh:description "Der offizielle Vorname der Person." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 1 ;
+        sh:group ex:PersonGroup ;
+    ] ;
+
+    sh:property [
+        sh:path foaf:familyName ;
+        sh:name "Nachname" ;
+        sh:description "Der offizielle Nachname der Person." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 2 ;
+        sh:group ex:PersonGroup ;
+    ] ;
+
+    sh:property [
+        sh:path schema:birthDate ;
+        sh:name "Geburtsdatum" ;
+        sh:description "Das Datum der Geburt." ;
+        sh:datatype xsd:date ;
+        dash:editor dash:DatePickerEditor ;
+        sh:order 3 ;
+        sh:group ex:PersonGroup ;
+    ] ;
+
+    sh:property [
+        sh:path person:citizenship ;
+        sh:name "Staatsangehörigkeit" ;
+        sh:description "Die Staatsangehörigkeit der Person (z.B. DE, FR)." ;
+        sh:datatype xsd:string ;
+        sh:order 4 ;
+        sh:group ex:PersonGroup ;
+    ] ;
+
+    # Location Details (Flat for this example)
+    sh:property [
+        sh:path locn:thoroughfare ;
+        sh:name "Straße & Hausnummer" ;
+        sh:description "Die Straße und Hausnummer der Adresse." ;
+        sh:datatype xsd:string ;
+        sh:order 5 ;
+        sh:group ex:LocationGroup ;
+        ex:colSpan 2 ;
+    ] ;
+
+    sh:property [
+        sh:path locn:postCode ;
+        sh:name "Postleitzahl" ;
+        sh:description "Die Postleitzahl der Adresse." ;
+        sh:datatype xsd:string ;
+        sh:order 6 ;
+        sh:group ex:LocationGroup ;
+    ] ;
+
+    sh:property [
+        sh:path locn:postName ;
+        sh:name "Ort / Stadt" ;
+        sh:description "Die Stadt oder der Ort der Adresse." ;
+        sh:datatype xsd:string ;
+        sh:order 7 ;
+        sh:group ex:LocationGroup ;
+    ] ;
+
+    sh:property [
+        sh:path locn:adminUnitL1 ;
+        sh:name "Land" ;
+        sh:description "Das Land der Adresse (z.B. Deutschland)." ;
+        sh:datatype xsd:string ;
+        sh:order 8 ;
+        sh:group ex:LocationGroup ;
+    ] .
+
+ex:PersonGroup a sh:PropertyGroup ; rdfs:label "Persönliche Daten (EU Core Person)" ; ex:numCols 2 .
+ex:LocationGroup a sh:PropertyGroup ; rdfs:label "Adressdaten (CPV Location)" ; ex:numCols 2 .

@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+rdflib
+pydantic
+python-multipart
+pyshacl
+pyld
+requests

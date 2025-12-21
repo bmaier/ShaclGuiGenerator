@@ -1,0 +1,24 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix inge: <https://bamf.bund.de/inge/ns#> .
+@prefix ex: <http://example.org/salvador/gui/> .
+
+# =============================================================================
+# MINIMAL-BEISPIEL: BAMF INGE
+# Dieses SHACL definiert NUR DIE STRUKTUR. 
+# Alle Texte kommen automatisch aus der BAMF-Ontologie.
+# =============================================================================
+
+ex:SimpleIngeShape a sh:NodeShape ;
+    sh:targetClass inge:IntegrationCourse ;
+    sh:property [
+        sh:path inge:registrationNumber ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 1 ;
+    ] ;
+    sh:property [
+        sh:path inge:attendanceRequirement ;
+        sh:datatype xsd:boolean ;
+        sh:order 2 ;
+    ] .

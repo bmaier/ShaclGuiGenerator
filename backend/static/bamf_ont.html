@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAMF INGE Semantic Definition | Integration Course</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0f1a;
+            color: #cbd5e1;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .table-row-hover:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .crumb {
+            @apply text-blue-400 hover:text-blue-300 transition-colors;
+        }
+    </style>
+</head>
+
+<body class="p-6 md:p-12 lg:p-20">
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Breadcrumbs & Header -->
+        <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-8 overflow-x-auto whitespace-nowrap">
+            <a href="#" class="crumb">BAMF</a>
+            <span>/</span>
+            <a href="#" class="crumb">Vocabularies</a>
+            <span>/</span>
+            <a href="#" class="crumb">INGE</a>
+            <span>/</span>
+            <span class="text-slate-300">IntegrationCourse</span>
+        </nav>
+
+        <header class="mb-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h1 class="text-5xl font-black text-white tracking-tight mb-4">
+                        IntegrationCourse
+                    </h1>
+                    <p class="text-xl text-slate-400 max-w-3xl leading-relaxed">
+                        Ein Kurs zur Vermittlung von Sprachkenntnissen sowie Rechtsordnung, Kultur und Geschichte in
+                        Deutschland.
+                    </p>
+                </div>
+                <div class="flex flex-col items-end gap-2">
+                    <span
+                        class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-bold uppercase rounded-full tracking-widest">
+                        Class Definition
+                    </span>
+                    <code class="text-xs text-slate-500 font-mono">inge:IntegrationCourse</code>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hierarchy & Details -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            <div class="lg:col-span-2 space-y-8">
+                <section class="glass rounded-3xl overflow-hidden">
+                    <div class="p-1 px-6 py-4 bg-white/5 border-b border-white/5 flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-white uppercase tracking-widest">Properties for
+                            IntegrationCourse</h2>
+                        <span class="text-[10px] text-slate-500">Source: BAMF INGE v1.0.0</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr
+                                    class="text-[11px] font-black text-slate-500 uppercase tracking-tighter border-b border-white/5">
+                                    <th class="px-6 py-4">Property</th>
+                                    <th class="px-6 py-4">Expected Type</th>
+                                    <th class="px-6 py-4">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr class="table-row-hover border-b border-white/5 transition-colors">
+                                    <td class="px-6 py-4 align-top">
+                                        <code class="text-blue-400 font-bold">registrationNumber</code>
+                                    </td>
+                                    <td class="px-6 py-4 align-top">
+                                        <span class="text-emerald-400 font-mono text-xs italic">xsd:string</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-400 leading-snug">
+                                        BAMF-interne Kennnummer für den Kursantrag.
+                                    </td>
+                                </tr>
+                                <tr class="table-row-hover border-b border-white/5 transition-colors">
+                                    <td class="px-6 py-4 align-top">
+                                        <code class="text-blue-400 font-bold">attendanceRequirement</code>
+                                    </td>
+                                    <td class="px-6 py-4 align-top">
+                                        <span class="text-emerald-400 font-mono text-xs italic">xsd:boolean</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-400 leading-snug">
+                                        Gibt an, ob für diesen Teilnehmer eine gesetzliche Verpflichtung zur Teilnahme
+                                        besteht.
+                                    </td>
+                                </tr>
+                                <tr class="table-row-hover border-b border-white/5 transition-colors">
+                                    <td class="px-6 py-4 align-top">
+                                        <code class="text-blue-400 font-bold">courseType</code>
+                                    </td>
+                                    <td class="px-6 py-4 align-top">
+                                        <span class="text-emerald-400 font-mono text-xs italic">xsd:string</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-400 leading-snug">
+                                        Die spezifische Art des Kurses (z.B. Integrationskurs für Frauen, Intensivkurs).
+                                    </td>
+                                </tr>
+                                <!-- External Mixed Props -->
+                                <tr class="table-row-hover border-b border-white/10 bg-white/5">
+                                    <td colspan="3"
+                                        class="px-6 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                                        Inherited from EU Core Person / schema.org
+                                    </td>
+                                </tr>
+                                <tr class="table-row-hover border-b border-white/5 opacity-60">
+                                    <td class="px-6 py-4 align-top">
+                                        <code class="text-indigo-400 font-bold">givenName</code>
+                                    </td>
+                                    <td class="px-6 py-4 align-top">
+                                        <span class="text-slate-500 font-mono text-xs">xsd:string</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-500 leading-snug italic">
+                                        Der offizielle Vorname (Ref: foaf:givenName)
+                                    </td>
+                                </tr>
+                                <tr class="table-row-hover border-b border-white/5 opacity-60">
+                                    <td class="px-6 py-4 align-top">
+                                        <code class="text-indigo-400 font-bold">familyName</code>
+                                    </td>
+                                    <td class="px-6 py-4 align-top">
+                                        <span class="text-slate-500 font-mono text-xs">xsd:string</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-500 leading-snug italic">
+                                        Der offizielle Nachname (Ref: foaf:familyName)
+                                    </td>
+                                </tr>
+                                <tr class="table-row-hover opacity-60">
+                                    <td class="px-6 py-4 align-top">
+                                        <code class="text-indigo-400 font-bold">nationality</code>
+                                    </td>
+                                    <td class="px-6 py-4 align-top">
+                                        <span class="text-slate-500 font-mono text-xs">xsd:string</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-500 leading-snug italic">
+                                        Nationalität (Ref: schema:nationality)
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="space-y-6">
+                <div class="glass p-6 rounded-3xl">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Context Info</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-600 uppercase mb-1">Target Audience</p>
+                            <p class="text-sm text-slate-300">Zulassungsberechtigte nach § 44 AufenthG</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-600 uppercase mb-1">Status</p>
+                            <span
+                                class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase transition-all">
+                                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> Active
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-6 rounded-3xl border border-blue-500/20">
+                    <h3 class="text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">Machine Readable</h3>
+                    <div class="grid gap-2">
+                        <a href="bamf_ont.ttl"
+                            class="flex items-center justify-between p-3 bg-slate-900/50 rounded-xl border border-white/5 hover:border-blue-500/50 transition-all group">
+                            <span class="text-xs font-semibold">Turtle Definition</span>
+                            <div class="p-1.5 bg-blue-500 rounded-lg group-hover:scale-110 transition-transform">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+                <span>RDF/XML</span>
+                <span>JSON-LD</span>
+                <span class="text-blue-500 font-bold">Turtle</span>
+            </div>
+            <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">
+                © 2024 BAMF Semantic Hub - Digitalization Division
+            </p>
+        </footer>
+    </div>
+</body>
+
+</html>

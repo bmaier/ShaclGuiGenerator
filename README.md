@@ -1,0 +1,38 @@
+# Dynamic Semantic Web-UI (ShaclGui2)
+
+Ein hochflexibler, metadatengetriebener Formular-Generator basierend auf **SHACL (Shapes Constraint Language)**. Dieses System ermöglicht es, komplexe Weboberflächen direkt aus semantischen Definitionen zu generieren, wobei externe Ontologien und Standards nahtlos integriert werden.
+
+## 🚀 Quick Start
+
+### Voraussetzungen
+- Python 3.9+
+- Node.js 16+
+- Eine aktive Internetverbindung (für das Live-Resolving externer Ontologien)
+
+### Starten der Anwendung
+Das Projekt verfügt über ein zentrales Start-Skript, das sowohl das Backend als auch das Frontend initialisiert, Abhängigkeiten installiert und die Server startet.
+
+```bash
+chmod +x start.sh
+./start.sh
+```
+
+- **Frontend:** [http://localhost:3000](http://localhost:3000)
+- **Backend API:** [http://localhost:8000](http://localhost:8000)
+- **Ontologie-Dokumentation:** [http://localhost:8000/static/bamf_ont.html](http://localhost:8000/static/bamf_ont.html)
+
+## 📖 Dokumentation
+
+Die Dokumentation ist in drei Hauptbereiche unterteilt:
+
+1.  **[Logische Architektur](./docs/ARCHITECTURE.md)**: Erklärt die Strategien zur GUI-Generierung, das mehrstufige Resolving-Verfahren und die Layout-Logik.
+2.  **[Ontologie-Leitfaden](./docs/ONTOLOGY_GUIDE.md)**: Anleitung zur Definition, zum Hosting und zur Integration eigener Ontologien.
+3.  **[Technische Implementierung](./docs/TECHNICAL.md)**: Details zu den verwendeten Frameworks, der Projektstruktur und den Schnittstellen.
+
+## ✨ Kernfunktionen
+
+- **Automatisches UI-Rendering**: Generierung von Formularen aus SHACL-Dateien (Turtle).
+- **3-Stufen Semantic Resolve**: Intelligentes Nachladen von Beschreibungen aus lokalen Dateien, internen Hubs oder dem Live-Web (Linked Data).
+- **Mehrsprachigkeit (i18n)**: Volle Unterstützung für Deutsch und Englisch auf Basis von RDF-Sprachtags (`@de`, `@en`).
+- **Validierung**: Live-Validierung der Eingaben gegen die SHACL-Constraints mittels `pyshacl`.
+- **Flexible Sidebars**: Resizable und collapsible Sidebars für maximale Übersicht zwischen Editor, Formular und semantischem Kontext.

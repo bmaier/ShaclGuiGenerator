@@ -1,0 +1,46 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix inge: <https://bamf.bund.de/inge/ns#> .
+
+inge: a owl:Ontology ;
+    dct:title "BAMF INGE Integration Core Ontology"@de, "BAMF INGE Integration Core Ontology"@en ;
+    dct:description "Diese Ontologie definiert spezifische Begriffe für Integrations- und Einbürgerungskurse im Kontext des BAMF."@de ;
+    owl:versionInfo "1.0.0" .
+
+# --- Klassen ---
+
+inge:IntegrationCourse a owl:Class ;
+    rdfs:label "Integrationskurs"@de, "Integration Course"@en ;
+    rdfs:comment "Ein Kurs zur Vermittlung von Sprachkenntnissen sowie Rechtsordnung, Kultur und Geschichte in Deutschland."@de ;
+    rdfs:isDefinedBy <http://localhost:8000/static/bamf_ont.html> .
+
+inge:NaturalizationCourse a owl:Class ;
+    rdfs:label "Einbürgerungskurs"@de, "Naturalization Course"@en ;
+    rdfs:comment "Ein Kurs zur Vorbereitung auf den Einbürgerungstest."@de ;
+    rdfs:isDefinedBy <http://localhost:8000/static/bamf_ont.html> .
+
+# --- Eigenschaften ---
+
+inge:courseType a owl:ObjectProperty ;
+    rdfs:label "Kurstyp"@de, "Course Type"@en ;
+    rdfs:comment "Die spezifische Art des Kurses (z.B. Integrationskurs für Frauen, Intensivkurs)."@de ;
+    rdfs:domain inge:IntegrationCourse ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <http://localhost:8000/static/bamf_ont.html> .
+
+inge:registrationNumber a owl:DatatypeProperty ;
+    rdfs:label "Anmeldenummer"@de, "Registration Number"@en ;
+    rdfs:comment "Eine BAMF-interne Kennnummer für den Kursantrag."@de ;
+    rdfs:domain inge:IntegrationCourse, inge:NaturalizationCourse ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <http://localhost:8000/static/bamf_ont.html> .
+
+inge:attendanceRequirement a owl:DatatypeProperty ;
+    rdfs:label "Anwesenheitspflicht"@de, "Attendance Requirement"@en ;
+    rdfs:comment "Gibt an, ob für diesen Teilnehmer eine gesetzliche Verpflichtung zur Teilnahme besteht."@de ;
+    rdfs:domain inge:IntegrationCourse ;
+    rdfs:range xsd:boolean ;
+    rdfs:isDefinedBy <http://localhost:8000/static/bamf_ont.html> .

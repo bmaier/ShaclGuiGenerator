@@ -1,0 +1,79 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix inge: <https://bamf.bund.de/inge/ns#> .
+@prefix ex: <http://example.org/salvador/gui/> .
+
+# =============================================================================
+# BAMF INTEGRATIONSKURS FORMULAR
+# =============================================================================
+
+# Metadaten für externe Begriffe (ermöglicht Tooltips in der Sidebar)
+schema:nationality rdfs:label "Staatsangehörigkeit"@de ;
+    rdfs:comment "Die Staatsangehörigkeit der Person (als Referenz auf eine Authority List)."@de ;
+    rdfs:isDefinedBy <https://schema.org/nationality> .
+
+ex:IngeApplicantShape a sh:NodeShape ;
+    sh:targetClass inge:IntegrationCourse ;
+    rdfs:label "Antrag auf Zulassung (Inge)"@de ;
+    
+    # Gruppe 1: Identität (Standard Vocabs)
+    sh:property [
+        sh:path foaf:givenName ;
+        sh:name "Vorname"@de ; 
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 1 ;
+        sh:group ex:PersonGroup ;
+    ] ;
+
+    sh:property [
+        sh:path schema:nationality ;
+        sh:name "Staatsangehörigkeit"@de ;
+        sh:order 2 ;
+        sh:group ex:PersonGroup ;
+    ] ;
+
+    # Dieses Feld hat KEINE Definition in dieser Datei und AUCH NICHT in der bamf_ont.ttl.
+    # Das Backend wird versuchen, es automatisch (z.B. von schema.org) nachzuladen.
+    sh:property [
+        sh:path schema:email ;
+        sh:datatype xsd:string ;
+        sh:order 2.5 ;
+        sh:group ex:PersonGroup ;
+    ] ;
+
+    # Gruppe 2: BAMF Spezifisch 
+    # (Labels wie "Anmeldenummer" kommen per Auto-Resolve aus der Ontologie)
+    sh:property [
+        sh:path inge:registrationNumber ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 3 ;
+        sh:group ex:IngeGroup ;
+    ] ;
+
+    sh:property [
+        sh:path inge:courseType ;
+        sh:datatype xsd:string ;
+        sh:order 4 ;
+        sh:group ex:IngeGroup ;
+    ] ;
+
+    sh:property [
+        sh:path inge:attendanceRequirement ;
+        sh:datatype xsd:boolean ;
+        sh:order 5 ;
+        sh:group ex:IngeGroup ;
+    ] .
+
+# Layout Gruppen
+ex:PersonGroup a sh:PropertyGroup ;
+    rdfs:label "Identität & Herkunft"@de ;
+    ex:numCols 2 .
+
+ex:IngeGroup a sh:PropertyGroup ;
+    rdfs:label "BAMF-Spezifische Daten"@de ;
+    ex:numCols 1 .

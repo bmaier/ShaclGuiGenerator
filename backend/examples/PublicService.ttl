@@ -1,0 +1,111 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/salvador/gui/> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix cpsv: <http://purl.org/vocab/cpsv#> .
+@prefix cv: <http://data.europa.eu/m8g/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# --- CPSV-AP 3.2.0 Public Service Shape ---
+ex:PublicServiceShape a sh:NodeShape ;
+    sh:targetClass cv:PublicService ;
+    rdfs:label "Öffentlicher Dienst (CPSV-AP)"@de, "Public Service (CPSV-AP)"@en ;
+    rdfs:comment "Definition eines öffentlichen Dienstes gemäß CPSV-AP 3.2.0 Standard."@de, "Definition of a public service according to the CPSV-AP 3.2.0 standard."@en ;
+    
+    # Basic Metadata
+    sh:property [
+        sh:path dct:title ;
+        sh:name "Name des Dienstes"@de, "Service Name"@en ;
+        sh:description "Der offizielle Name des öffentlichen Dienstes."@de, "The official name of the public service."@en ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 1 ;
+        sh:group ex:ServiceMetaGroup ;
+    ] ;
+
+    sh:property [
+        sh:path dct:description ;
+        sh:name "Beschreibung"@de, "Description"@en ;
+        sh:description "Detaillierte Erläuterung des Dienstes und seiner Leistungen."@de, "Detailed explanation of the service and its benefits."@en ;
+        sh:datatype xsd:string ;
+        dash:editor dash:TextAreaEditor ;
+        sh:minCount 1 ;
+        sh:order 2 ;
+        sh:group ex:ServiceMetaGroup ;
+        ex:colSpan 2 ;
+    ] ;
+
+    # Classification
+    sh:property [
+        sh:path cv:sector ;
+        sh:name "Sektor"@de, "Sector"@en ;
+        sh:description "Der Wirtschaftszweig oder Sektor, dem der Dienst zugeordnet ist."@de, "The economic branch or sector the service is assigned to."@en ;
+        sh:datatype xsd:string ;
+        sh:order 3 ;
+        sh:group ex:ClassificationGroup ;
+    ] ;
+
+    # Spatial / Location using LOCN
+    sh:property [
+        sh:path cv:spatial ;
+        sh:node ex:LocationShape ;
+        sh:name "Räumliche Abdeckung / Standort"@de, "Spatial Coverage / Location"@en ;
+        sh:description "Der geografische Bereich oder Standort, an dem der Dienst erbracht wird."@de, "The geographic area or location where the service is provided."@en ;
+        sh:order 4 ;
+        sh:group ex:LocationGroup ;
+    ] .
+
+# --- LOCN Address Shape ---
+ex:LocationShape a sh:NodeShape ;
+    sh:targetClass locn:Address ;
+    rdfs:label "Standort-Informationen"@de, "Location Information"@en ;
+    rdfs:comment "Adressdaten basierend auf dem ISA Programme Location Core Vocabulary (LOCN)."@de, "Address data based on the ISA Programme Location Core Vocabulary (LOCN)."@en ;
+
+    sh:property [
+        sh:path locn:thoroughfare ;
+        sh:name "Straße"@de, "Thoroughfare"@en ;
+        sh:description "Die Straße und Hausnummer."@de, "The street name and house number."@en ;
+        sh:datatype xsd:string ;
+        sh:order 1 ;
+        ex:colSpan 2 ;
+    ] ;
+
+    sh:property [
+        sh:path locn:postCode ;
+        sh:name "Postleitzahl"@de, "Post Code"@en ;
+        sh:description "Die Postleitzahl des Standorts."@de, "The post code of the location."@en ;
+        sh:datatype xsd:string ;
+        sh:order 2 ;
+    ] ;
+
+    sh:property [
+        sh:path locn:postName ;
+        sh:name "Stadt / Gemeinde"@de, "City / Municipality"@en ;
+        sh:description "Der Name der Stadt oder Gemeinde."@de, "The name of the city or municipality."@en ;
+        sh:datatype xsd:string ;
+        sh:order 3 ;
+    ] ;
+
+    sh:property [
+        sh:path locn:adminUnitL1 ;
+        sh:name "Land"@de, "Country"@en ;
+        sh:description "Das Land (z.B. DE, AT, BE)."@de, "The country (e.g. DE, AT, BE)."@en ;
+        sh:datatype xsd:string ;
+        sh:order 4 ;
+    ] .
+
+# Groups
+ex:ServiceMetaGroup a sh:PropertyGroup ;
+    rdfs:label "Dienst-Metadaten"@de, "Service Metadata"@en ;
+    ex:numCols 2 .
+
+ex:ClassificationGroup a sh:PropertyGroup ;
+    rdfs:label "Klassifizierung"@de, "Classification"@en ;
+    ex:numCols 1 .
+
+ex:LocationGroup a sh:PropertyGroup ;
+    rdfs:label "Geografischer Kontext (LOCN)"@de, "Geographic Context (LOCN)"@en ;
+    ex:numCols 1 .

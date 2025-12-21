@@ -1,0 +1,54 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/salvador/gui/> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:OrganizationShape a sh:NodeShape ;
+    sh:targetClass schema:Organization ;
+    rdfs:label "Organisation" ;
+    rdfs:comment "Eine offizielle Firma oder Institution." ;
+    
+    sh:property [
+        sh:path schema:legalName ;
+        sh:name "Rechtlicher Name" ;
+        sh:description "Der offizielle Name wie im Handelsregister eingetragen." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 1 ;
+        sh:group ex:MainGroup ;
+    ] ;
+
+    sh:property [
+        sh:path schema:taxID ;
+        sh:name "Steuernummer" ;
+        sh:description "Die Steuernummer für geschäftliche Zwecke." ;
+        sh:datatype xsd:string ;
+        sh:order 2 ;
+        sh:group ex:MainGroup ;
+    ] ;
+
+    sh:property [
+        sh:path schema:foundingDate ;
+        sh:name "Gründungsdatum" ;
+        sh:description "Wann wurde die Organisation ins Leben gerufen?" ;
+        sh:datatype xsd:date ;
+        dash:editor dash:DatePickerEditor ;
+        sh:order 3 ;
+        sh:group ex:MainGroup ;
+    ] ;
+
+    sh:property [
+        sh:path schema:description ;
+        sh:name "Beschreibung" ;
+        sh:description "Kurze Zusammenfassung der Unternehmensziele." ;
+        sh:datatype xsd:string ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 4 ;
+        sh:group ex:DetailGroup ;
+        ex:colSpan 1 ;
+    ] .
+
+ex:MainGroup a sh:PropertyGroup ; rdfs:label "Basis Informationen" ; ex:numCols 2 .
+ex:DetailGroup a sh:PropertyGroup ; rdfs:label "Weitere Details" ; ex:numCols 1 .

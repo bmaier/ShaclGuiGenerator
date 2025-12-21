@@ -1,0 +1,110 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/salvador/gui/> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Definitionen für die Ontologie (i18n)
+schema:streetAddress rdfs:label "Straße"@de, "Street"@en ; 
+    rdfs:comment "Die vollständige Straße inklusive Hausnummer."@de, "Full street address including house number."@en .
+
+schema:addressLocality rdfs:label "Stadt"@de, "City"@en ; 
+    rdfs:comment "Der Name der Stadt oder des Ortes."@de, "The name of the city or locality."@en .
+
+schema:name rdfs:label "Vollständiger Name"@de, "Full Name"@en ; 
+    rdfs:comment "Vorname und Nachname der Person."@de, "First and last name of the person."@en .
+
+schema:address rdfs:label "Adresse"@de, "Address"@en ; 
+    rdfs:comment "Die geografische Postanschrift der Person."@de, "The physical mailing address of the person."@en .
+
+# --- Basis Shape (Adresse) ---
+ex:AddressShape a sh:NodeShape ;
+    rdfs:label "Adress-Struktur"@de, "Address Structure"@en ;
+    sh:targetClass schema:PostalAddress ;
+    sh:property [
+        sh:path schema:streetAddress ;
+        sh:datatype xsd:string ;
+        sh:name "Straße & Hausnr."@de, "Street & Number"@en ;
+        sh:description "Bitte geben Sie die offizielle Lieferadresse an."@de, "Please enter the official delivery address."@en ;
+        sh:minCount 1 ;
+        sh:order 1 ;
+        ex:colSpan 2 ;
+    ] ;
+    sh:property [
+        sh:path schema:addressLocality ;
+        sh:datatype xsd:string ;
+        sh:name "Stadt"@de, "City"@en ;
+        sh:description "Name der Stadt, in der die Adresse liegt."@de, "Name of the city where the address is located."@en ;
+        sh:minCount 1 ;
+        sh:order 2 ;
+    ] .
+
+# --- Haupt Shape (Mitarbeiter) ---
+ex:EmployeeShape a sh:NodeShape ;
+    rdfs:label "Mitarbeiter-Stammdaten"@de, "Employee Master Data"@en ;
+    rdfs:comment "Zentrales Formular zur Erfassung von Mitarbeiterdaten."@de, "Central form for capturing employee data."@en ;
+    sh:targetClass schema:Employee ;
+    
+    sh:property [
+        sh:path schema:name ;
+        sh:name "Vollständiger Name"@de, "Full Name"@en ;
+        sh:description "Der vollständige Name wie in amtlichen Dokumenten geführt."@de, "Full name as listed in official documents."@en ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:order 1 ;
+        sh:group ex:PersonalGroup ;
+    ] ;
+
+    sh:property [
+        sh:path schema:contactPoint ;
+        sh:name "Kontaktmethode"@de, "Contact Method"@en ;
+        sh:description "Bevorzugte Art der geschäftlichen Kontaktaufnahme."@de, "Preferred method for business contact."@en ;
+        sh:order 2 ;
+        sh:group ex:AdminGroup ;
+    ] ;
+
+    sh:property [
+        sh:path schema:address ;
+        sh:node ex:AddressShape ;
+        sh:name "Wohnadresse"@de, "Home Address"@en ;
+        sh:description "Der aktuelle Erstwohnsitz des Mitarbeiters."@de, "The current primary residence of the employee."@en ;
+        sh:order 3 ;
+        sh:group ex:AddressGroup ;
+    ] ;
+    
+    sh:property [
+        sh:path ex:isInternational ;
+        sh:name "Internationaler Mitarbeiter?"@de, "International Employee?"@en ;
+        sh:description "Gilt die Person als internationale Fachkraft?"@de, "Is the person considered an international specialist?"@en ;
+        sh:datatype xsd:boolean ;
+        sh:order 4 ;
+        sh:group ex:PersonalGroup ;
+    ] ;
+    
+    sh:property [
+        sh:path ex:visaNumber ;
+        sh:name "Visum Nummer"@de, "Visa Number"@en ;
+        sh:description "Die Nummer des aktuellen Aufenthaltstitels."@de, "The number of the current residence permit."@en ;
+        sh:datatype xsd:string ;
+        sh:order 5 ;
+        sh:group ex:AdminGroup ;
+        dash:editor dash:TextAreaEditor ;
+        ex:visibleIf [
+            ex:field ex:isInternational ;
+            ex:hasValue true ;
+        ]
+    ] .
+
+# Layout-Definitionen für die Gruppen
+ex:PersonalGroup a sh:PropertyGroup ; 
+    rdfs:label "Persönliche Daten"@de, "Personal Data"@en ;
+    ex:numCols 1 .
+
+ex:AddressGroup a sh:PropertyGroup ; 
+    rdfs:label "Adressdaten"@de, "Address Data"@en ;
+    ex:numCols 2 .
+
+ex:AdminGroup a sh:PropertyGroup ; 
+    rdfs:label "Administration & Kontakt"@de, "Administration & Contact"@en ;
+    ex:numCols 2 .
