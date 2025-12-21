@@ -2,6 +2,10 @@
 
 Ein hochflexibler, metadatengetriebener Formular-Generator basierend auf **SHACL (Shapes Constraint Language)**. Dieses System ermöglicht es, komplexe Weboberflächen direkt aus semantischen Definitionen zu generieren, wobei externe Ontologien und Standards nahtlos integriert werden.
 
+Der Formular-Generator ist eher als Demo-System gedacht und dient der Veranschaulichung der Möglichkeiten der Semantic Web Technologien unter  Verwendung von Ontologien und Shacl zur semantisch präzisen Strukturierung von Daten. Die Software ist nicht für den produktiven Einsatz gedacht. Die darin Ideen können können für eigene Anwendungen verwendet werden, insbesodere im Bereich der öffentlichen Verwaltung und im Rahmen der Digitalisierung von Formularen oder erstellen von strukturbasierten Aktenverwaltungssystemen.
+
+Durch Nutzung  der EU- und international anerkannten Ontologien kann eine interoperable Datenverarbeitung über Länder, Behörden und Systeme laut EU Interoperabilitätserforderungen erst effizient umgesetzt werden.   
+
 ## 🚀 Quick Start
 
 ### Voraussetzungen
