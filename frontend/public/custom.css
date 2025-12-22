@@ -1,0 +1,14 @@
+/* 
+   SHACL GUI Generator - Custom CSS Extension 
+   Hier können eigene CSS-Regeln hinzugefügt werden, um das Erscheinungsbild der Demo anzupassen.
+*/
+
+:root {
+    /* Customization point for global variables */
+    --custom-font-scale: 1;
+}
+
+/* Platzhalter für eigene Layout-Anpassungen */
+.custom-wrapper {
+    display: block;
+}
