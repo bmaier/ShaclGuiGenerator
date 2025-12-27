@@ -40,3 +40,21 @@ Die Dokumentation ist in drei Hauptbereiche unterteilt:
 - **Mehrsprachigkeit (i18n)**: Volle Unterstützung für Deutsch und Englisch auf Basis von RDF-Sprachtags (`@de`, `@en`).
 - **Validierung**: Live-Validierung der Eingaben gegen die SHACL-Constraints mittels `pyshacl`.
 - **Flexible Sidebars**: Resizable und collapsible Sidebars für maximale Übersicht zwischen Editor, Formular und semantischem Kontext.
+
+## Referenzen
+
+- [SHACL](https://www.w3.org/TR/shacl/)
+- [RDF](https://www.w3.org/TR/rdf11-concepts/)
+- [Python](https://www.python.org/)
+- [Node.js](https://nodejs.org/)
+- [React](https://reactjs.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Vite](https://vite.dev/)
+- [FastAPI](https://fastapi.tiangolo.com/)
+- [Uvicorn](https://www.uvicorn.org/)
+- [Pyshacl](https://github.com/RDFLib/pyshacl)
+- [PyLD](https://github.com/RDFLib/pyld)
+- [Python-Multipart](https://github.com/psf/multipart)
+- [Python-Requests](https://github.com/psf/requests)
+- [Python-Jsonpath-Rw](https://github.com/mrsmth/jsonpath-rw)
+- [Alternative Shacl GUI Demo](https://ulb-darmstadt.github.io/shacl-form/#try-your-own)

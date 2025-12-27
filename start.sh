@@ -19,7 +19,7 @@ if [ ! -d "venv" ]; then
     python3 -m venv venv
 fi
 source venv/bin/activate
-pip install -q fastapi uvicorn rdflib pydantic python-multipart pyld requests pyshacl
+pip install -q fastapi uvicorn watchfiles rdflib pydantic python-multipart pyld requests pyshacl
 
 # Start Backend in background
 echo "📡 Launching API on http://localhost:8000 ..."
