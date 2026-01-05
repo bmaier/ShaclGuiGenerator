@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import DynamicForm from './components/DynamicForm';
 import SemanticSidebar from './components/SemanticSidebar';
 import SemanticInspector from './components/SemanticInspector';
+import ChatInterface from './components/ChatInterface';
 import { Play, FileJson, Layers, Share2, Code2, RefreshCw, ChevronLeft, ChevronRight, Database, AlertCircle, Palette, Layout } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -33,6 +34,9 @@ function App() {
     const [focusedField, setFocusedField] = useState(null);
     const [currentLang, setCurrentLang] = useState('de');
     const [remoteResolve, setRemoteResolve] = useState(true);
+
+
+    const [chatOpen, setChatOpen] = useState(false);
 
     const shapeData = allShapes[activeShapeIdx] || null;
 
@@ -364,70 +368,78 @@ function App() {
             </div>
 
             {/* 2. Main Form Area */}
-            <div className="flex-1 p-8 overflow-y-auto bg-slate-950 relative">
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600" />
+            <div className="flex-1 flex flex-col h-full bg-slate-950 relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 z-10" />
 
-                <header className="mb-8 flex justify-between items-start">
-                    <div>
-                        <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-500">
-                            Dynamic Semantic Web-UI
-                        </h1>
-                        <p className="text-slate-500 text-sm mt-1">
-                            {shapeData ? `Vorschau für Shape: ${shapeData.shapeUri}` : 'Warte auf Shape-Eingabe...'}
-                        </p>
-                    </div>
+                <div className="flex-1 overflow-y-auto p-8 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent">
+                    <header className="mb-8 flex justify-between items-start">
+                        <div>
+                            <h1 className="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-500">
+                                Dynamic Semantic Web-UI
+                            </h1>
+                            <p className="text-slate-500 text-sm mt-1">
+                                {shapeData ? `Vorschau für Shape: ${shapeData.shapeUri}` : 'Warte auf Shape-Eingabe...'}
+                            </p>
+                        </div>
 
-                    <div className="flex bg-slate-900/80 border border-slate-800 p-1 rounded-xl shadow-inner">
-                        <button
-                            onClick={() => setCurrentLang('de')}
-                            className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${currentLang === 'de' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}
-                        >
-                            DE
-                        </button>
-                        <button
-                            onClick={() => setCurrentLang('en')}
-                            className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${currentLang === 'en' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}
-                        >
-                            EN
-                        </button>
-                    </div>
-                </header>
-
-                {/* Shape Selector if multiple found */}
-                {allShapes.length > 1 && (
-                    <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-                        {allShapes.map((s, idx) => (
+                        <div className="flex bg-slate-900/80 border border-slate-800 p-1 rounded-xl shadow-inner">
                             <button
-                                key={s.shapeUri}
-                                onClick={() => { setActiveShapeIdx(idx); setFormData({}); }}
-                                className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap ${activeShapeIdx === idx
-                                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
-                                    : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
-                                    }`}
+                                onClick={() => setCurrentLang('de')}
+                                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${currentLang === 'de' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}
                             >
-                                {s.shapeUri.split(/[/|#|>>>]/).pop()}
+                                DE
                             </button>
-                        ))}
-                    </div>
-                )}
+                            <button
+                                onClick={() => setCurrentLang('en')}
+                                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${currentLang === 'en' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}
+                            >
+                                EN
+                            </button>
+                        </div>
+                    </header>
 
-                <div className="bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-10 shadow-2xl">
-                    {shapeData ? (
-                        <DynamicForm
-                            key={shapeData.shapeUri} // Force re-mount on shape change
-                            structure={shapeData.structure}
-                            onChange={setFormData}
-                            onInspect={setInspectItem}
-                            onFocus={setFocusedField}
-                            shaclErrors={validationResult.errors || []}
-                        />
-                    ) : (
-                        <div className="flex flex-col items-center justify-center py-20 text-slate-600">
-                            <Layers size={48} className="mb-4 opacity-20" />
-                            <p>Lade Shapes...</p>
+                    {/* Shape Selector if multiple found */}
+                    {allShapes.length > 1 && (
+                        <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+                            {allShapes.map((s, idx) => (
+                                <button
+                                    key={s.shapeUri}
+                                    onClick={() => { setActiveShapeIdx(idx); setFormData({}); }}
+                                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap ${activeShapeIdx === idx
+                                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
+                                        : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                                        }`}
+                                >
+                                    {s.shapeUri.split(/[/|#|>>>]/).pop()}
+                                </button>
+                            ))}
                         </div>
                     )}
+
+                    <div className="bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-10 shadow-2xl mb-20">
+                        {shapeData ? (
+                            <DynamicForm
+                                key={shapeData.shapeUri} // Force re-mount on shape change
+                                structure={shapeData.structure}
+                                onChange={setFormData}
+                                onInspect={setInspectItem}
+                                onFocus={setFocusedField}
+                                shaclErrors={validationResult.errors || []}
+                            />
+                        ) : (
+                            <div className="flex flex-col items-center justify-center py-20 text-slate-600">
+                                <Layers size={48} className="mb-4 opacity-20" />
+                                <p>Lade Shapes...</p>
+                            </div>
+                        )}
+                    </div>
                 </div>
+
+                <ChatInterface
+                    isOpen={chatOpen}
+                    onToggle={() => setChatOpen(!chatOpen)}
+                    onSendMessage={(msg) => console.log("User sent:", msg)}
+                />
             </div>
 
             {/* 3. Output & Context Area */}
