@@ -14,11 +14,5 @@ ex:SimpleIngeShape a sh:NodeShape ;
     sh:property [
         sh:path inge:registrationNumber ;
         sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:order 1 ;
-    ] ;
-    sh:property [
-        sh:path inge:attendanceRequirement ;
-        sh:datatype xsd:boolean ;
-        sh:order 2 ;
+        sh:minCount 0 ;
     ] .
